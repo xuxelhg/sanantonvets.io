@@ -1,0 +1,1467 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>San Antón · Clínica Veterinaria y Estética Canina</title>
+  <style>
+    :root {
+      --bg-main: #1e2229;
+      --bg-card: #272c35;
+      --bg-card-hover: #2f3540;
+      --bg-input: #1a1e24;
+      --border: #363d4a;
+      --text-main: #e6eaf0;
+      --text-muted: #9aa5b4;
+      --wa-green: #25d366;
+      --fb-blue: #1877f2;
+      --maps-red: #e05252;
+      --accent-red: #d94e4e;
+      --amber: #f5b942;
+      --sky: #5bb0f5;
+      --emerald: #34d399;
+      --radius: 14px;
+      --radius-sm: 10px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background-color: var(--bg-main);
+      color: var(--text-main);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      line-height: 1.5;
+      min-height: 100vh;
+      padding: 16px;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    /* Header */
+    .header {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px 20px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 18px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      min-width: 240px;
+    }
+
+    .logo-wrap {
+      width: 64px;
+      height: 64px;
+      border-radius: 12px;
+      background: #14171c;
+      border: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+
+    .logo-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .logo-fallback {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      color: var(--text-main);
+      padding: 4px;
+    }
+
+    .brand-title {
+      font-size: 1.5rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .brand-cross {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background: rgba(217, 78, 78, 0.2);
+      color: var(--accent-red);
+      font-size: 14px;
+      font-weight: 800;
+    }
+
+    .brand-sub {
+      color: var(--text-muted);
+      font-size: 0.875rem;
+      margin-top: 2px;
+    }
+
+    .header-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .btn-link,
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      padding: 9px 14px;
+      border-radius: var(--radius-sm);
+      font-size: 0.85rem;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+      border: 1px solid var(--border);
+      background-color: var(--bg-input);
+      color: var(--text-main);
+      transition: background-color 0.2s, border-color 0.2s, opacity 0.2s;
+      white-space: nowrap;
+    }
+
+    .btn-link:hover,
+    .btn:hover:not(:disabled) {
+      background-color: var(--bg-card-hover);
+    }
+
+    .btn-wa {
+      background-color: rgba(37, 211, 102, 0.12);
+      border-color: rgba(37, 211, 102, 0.35);
+      color: #d6fbe4;
+    }
+    .btn-wa:hover {
+      background-color: rgba(37, 211, 102, 0.22);
+    }
+
+    .btn-fb {
+      background-color: rgba(24, 119, 242, 0.14);
+      border-color: rgba(24, 119, 242, 0.38);
+      color: #dbeafe;
+    }
+    .btn-fb:hover {
+      background-color: rgba(24, 119, 242, 0.24);
+    }
+
+    .btn-maps {
+      background-color: rgba(224, 82, 82, 0.14);
+      border-color: rgba(224, 82, 82, 0.38);
+      color: #fde2e2;
+    }
+    .btn-maps:hover {
+      background-color: rgba(224, 82, 82, 0.24);
+    }
+
+    .btn-admin.active {
+      background-color: rgba(52, 211, 153, 0.14);
+      border-color: rgba(52, 211, 153, 0.45);
+      color: var(--emerald);
+    }
+
+    .btn-primary {
+      background-color: var(--accent-red);
+      border-color: var(--accent-red);
+      color: #ffffff;
+      width: 100%;
+      padding: 11px 16px;
+      font-size: 0.92rem;
+    }
+    .btn-primary:hover {
+      background-color: #c24141;
+      border-color: #c24141;
+    }
+
+    .btn:disabled,
+    select:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    /* Stats */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .stat-card {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .stat-label {
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    .stat-value {
+      font-size: 1.75rem;
+      font-weight: 700;
+      margin-top: 4px;
+    }
+
+    .stat-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 1px solid var(--border);
+      background: var(--bg-input);
+    }
+
+    .text-amber { color: var(--amber); }
+    .text-sky { color: var(--sky); }
+    .text-emerald { color: var(--emerald); }
+    .text-red { color: #f87171; }
+
+    /* Main Grid */
+    .main-grid {
+      display: grid;
+      grid-template-columns: 350px 1fr;
+      gap: 18px;
+      align-items: start;
+    }
+
+    .card {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+    }
+
+    .card-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 14px;
+    }
+
+    .card-title {
+      font-size: 1.05rem;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: var(--accent-red);
+      display: inline-block;
+    }
+
+    .dot.editing {
+      background: var(--sky);
+    }
+
+    /* Form */
+    .form-group {
+      margin-bottom: 12px;
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    label {
+      display: block;
+      font-size: 0.78rem;
+      font-weight: 500;
+      color: var(--text-muted);
+      margin-bottom: 5px;
+    }
+
+    input[type="text"],
+    input[type="tel"],
+    input[type="date"],
+    input[type="time"],
+    input[type="password"],
+    select,
+    textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: var(--radius-sm);
+      background-color: var(--bg-input);
+      border: 1px solid var(--border);
+      color: var(--text-main);
+      font-size: 0.88rem;
+      font-family: inherit;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+
+    input:focus,
+    select:focus,
+    textarea:focus {
+      border-color: rgba(217, 78, 78, 0.75);
+    }
+
+    textarea {
+      resize: vertical;
+      min-height: 64px;
+    }
+
+    .error-box {
+      display: none;
+      margin-top: 10px;
+      padding: 10px 12px;
+      border-radius: var(--radius-sm);
+      background: rgba(217, 78, 78, 0.14);
+      border: 1px solid rgba(217, 78, 78, 0.4);
+      color: #fca5a5;
+      font-size: 0.8rem;
+    }
+
+    .error-box.show {
+      display: block;
+    }
+
+    .schedule-note {
+      margin-top: 12px;
+      font-size: 0.76rem;
+      color: var(--text-muted);
+      line-height: 1.45;
+    }
+
+    .schedule-note strong {
+      color: var(--text-main);
+    }
+
+    .link-btn {
+      background: none;
+      border: none;
+      color: var(--text-muted);
+      font-size: 0.78rem;
+      text-decoration: underline;
+      cursor: pointer;
+    }
+    .link-btn:hover {
+      color: var(--text-main);
+    }
+
+    /* Filter Bar */
+    .filter-bar {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px;
+      margin-bottom: 14px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .filter-search {
+      flex: 1 1 210px;
+      min-width: 180px;
+    }
+
+    .filter-date-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      flex: 0 1 auto;
+    }
+
+    .filter-date-group input[type="date"] {
+      width: auto;
+      min-width: 148px;
+    }
+
+    .filter-status {
+      min-width: 165px;
+      flex: 0 1 180px;
+    }
+
+    /* List Header */
+    .list-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 10px;
+      padding: 0 4px;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+
+    .admin-hint {
+      font-size: 0.76rem;
+      color: var(--amber);
+      background: rgba(245, 185, 66, 0.1);
+      border: 1px solid rgba(245, 185, 66, 0.25);
+      padding: 3px 9px;
+      border-radius: 999px;
+    }
+
+    .appointments-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .appt-card {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .appt-card:hover {
+      border-color: #464f60;
+    }
+
+    .appt-main {
+      display: flex;
+      gap: 14px;
+      flex: 1 1 300px;
+      min-width: 0;
+    }
+
+    .time-badge {
+      background: var(--bg-input);
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      padding: 10px 12px;
+      min-width: 74px;
+      text-align: center;
+      align-self: flex-start;
+    }
+
+    .time-badge .time {
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--text-main);
+    }
+
+    .time-badge .date {
+      font-size: 0.7rem;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .appt-info {
+      min-width: 0;
+      flex: 1;
+    }
+
+    .appt-pet {
+      font-size: 1rem;
+      font-weight: 600;
+      color: var(--text-main);
+    }
+
+    .appt-breed {
+      font-size: 0.82rem;
+      font-weight: 400;
+      color: var(--text-muted);
+      margin-left: 6px;
+    }
+
+    .appt-owner {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      margin-top: 3px;
+    }
+
+    .appt-owner strong {
+      color: var(--text-main);
+      font-weight: 500;
+    }
+
+    .appt-phone {
+      color: var(--wa-green);
+      text-decoration: none;
+      margin-left: 8px;
+      font-weight: 500;
+    }
+    .appt-phone:hover {
+      text-decoration: underline;
+    }
+
+    .badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 8px;
+    }
+
+    .badge {
+      font-size: 0.72rem;
+      font-weight: 600;
+      padding: 3px 9px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--bg-input);
+      color: var(--text-main);
+      text-transform: capitalize;
+    }
+
+    .badge-pendiente {
+      background: rgba(245, 185, 66, 0.14);
+      border-color: rgba(245, 185, 66, 0.35);
+      color: var(--amber);
+    }
+    .badge-en-consulta {
+      background: rgba(91, 176, 245, 0.14);
+      border-color: rgba(91, 176, 245, 0.35);
+      color: var(--sky);
+    }
+    .badge-completada {
+      background: rgba(52, 211, 153, 0.14);
+      border-color: rgba(52, 211, 153, 0.35);
+      color: var(--emerald);
+    }
+    .badge-cancelada {
+      background: rgba(217, 78, 78, 0.16);
+      border-color: rgba(217, 78, 78, 0.4);
+      color: #fca5a5;
+    }
+
+    .appt-notes {
+      margin-top: 9px;
+      padding: 8px 10px;
+      border-radius: 8px;
+      background: var(--bg-input);
+      border: 1px solid var(--border);
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+    .appt-notes strong {
+      color: var(--text-main);
+    }
+
+    .appt-actions {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 8px;
+      min-width: 155px;
+    }
+
+    .appt-actions select {
+      padding: 7px 10px;
+      font-size: 0.78rem;
+    }
+
+    .action-btns {
+      display: flex;
+      gap: 6px;
+      width: 100%;
+    }
+
+    .action-btns .btn {
+      flex: 1;
+      padding: 6px 10px;
+      font-size: 0.78rem;
+    }
+
+    .btn-danger:hover:not(:disabled) {
+      background: rgba(217, 78, 78, 0.2);
+      border-color: rgba(217, 78, 78, 0.45);
+      color: #fca5a5;
+    }
+
+    .empty-state {
+      background: var(--bg-card);
+      border: 1px dashed var(--border);
+      border-radius: var(--radius);
+      padding: 40px 20px;
+      text-align: center;
+      color: var(--text-muted);
+    }
+
+    /* Modals */
+    .modal-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background: rgba(0, 0, 0, 0.65);
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-box {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      max-width: 380px;
+      width: 100%;
+      padding: 20px;
+    }
+
+    .modal-box h3 {
+      font-size: 1.05rem;
+      margin-bottom: 6px;
+    }
+
+    .modal-box p {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      margin-bottom: 14px;
+    }
+
+    .modal-actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 8px;
+      margin-top: 14px;
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #2f3540;
+      border: 1px solid var(--border);
+      color: var(--text-main);
+      padding: 10px 16px;
+      border-radius: 10px;
+      font-size: 0.85rem;
+      z-index: 200;
+      display: none;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+    }
+
+    .toast.show {
+      display: block;
+    }
+
+    /* Responsive */
+    @media (max-width: 960px) {
+      .main-grid {
+        grid-template-columns: 1fr;
+      }
+      .stats-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 560px) {
+      .appt-actions {
+        width: 100%;
+        flex-direction: row;
+        align-items: center;
+      }
+      .appt-actions select {
+        flex: 1;
+      }
+      .action-btns {
+        width: auto;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- Cabecera -->
+    <header class="header">
+      <div class="brand">
+        <div class="logo-wrap">
+          <img
+            src="SAbl.png"
+            alt="Logo San Antón"
+            onerror="this.style.display='none'; document.getElementById('logoFallback').style.display='flex';"
+          />
+          <div id="logoFallback" class="logo-fallback" style="display:none;">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#d94e4e" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 5v14M5 12h14"/>
+            </svg>
+            <span style="font-size:10px;font-weight:700;margin-top:2px;">San Antón</span>
+          </div>
+        </div>
+        <div>
+          <h1 class="brand-title">
+            San Antón <span class="brand-cross">+</span>
+          </h1>
+          <p class="brand-sub">Clínica Veterinaria / Estética Canina</p>
+        </div>
+      </div>
+
+      <nav class="header-actions">
+        <a class="btn-link btn-wa" href="https://wa.me/522791062633" target="_blank" rel="noopener noreferrer">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="color:#25d366">
+            <path d="M20.52 3.48A11.86 11.86 0 0 0 12.06 0C5.47 0 .1 5.36.1 11.96c0 2.1.55 4.16 1.6 5.97L0 24l6.24-1.64a11.9 11.9 0 0 0 5.82 1.48h.01c6.59 0 11.95-5.36 11.95-11.96 0-3.2-1.24-6.2-3.5-8.4ZM12.06 21.8h-.01a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.7.97.99-3.6-.24-.37a9.84 9.84 0 0 1-1.51-5.25c0-5.44 4.42-9.86 9.86-9.86 2.63 0 5.1 1.03 6.96 2.89a9.8 9.8 0 0 1 2.88 6.97c0 5.44-4.42 9.84-9.84 9.84Z"/>
+          </svg>
+          Médico veterinario zootecnista
+        </a>
+
+        <a class="btn-link btn-wa" href="https://wa.me/522281961119" target="_blank" rel="noopener noreferrer">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="color:#25d366">
+            <path d="M20.52 3.48A11.86 11.86 0 0 0 12.06 0C5.47 0 .1 5.36.1 11.96c0 2.1.55 4.16 1.6 5.97L0 24l6.24-1.64a11.9 11.9 0 0 0 5.82 1.48h.01c6.59 0 11.95-5.36 11.95-11.96 0-3.2-1.24-6.2-3.5-8.4ZM12.06 21.8h-.01a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.7.97.99-3.6-.24-.37a9.84 9.84 0 0 1-1.51-5.25c0-5.44 4.42-9.86 9.86-9.86 2.63 0 5.1 1.03 6.96 2.89a9.8 9.8 0 0 1 2.88 6.97c0 5.44-4.42 9.84-9.84 9.84Z"/>
+          </svg>
+          Estilista Canino
+        </a>
+
+        <a class="btn-link btn-fb" href="https://www.facebook.com/SanAnton2016" target="_blank" rel="noopener noreferrer">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="color:#1877f2">
+            <path d="M22 12c0-5.52-4.48-10-10-10S2 6.48 2 12c0 4.99 3.66 9.12 8.44 9.88v-6.99H7.9v-2.89h2.54V9.8c0-2.5 1.49-3.89 3.77-3.89 1.09 0 2.24.2 2.24.2v2.46h-1.26c-1.24 0-1.63.77-1.63 1.56v1.88h2.78l-.44 2.89h-2.34v6.99C18.34 21.12 22 16.99 22 12z"/>
+          </svg>
+          Facebook
+        </a>
+
+        <a class="btn-link btn-maps" href="https://maps.app.goo.gl/7tQKMM9vi79J67FVA?g_st=ac" target="_blank" rel="noopener noreferrer">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="color:#e05252">
+            <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5a2.5 2.5 0 0 1 0-5 2.5 2.5 0 0 1 0 5z"/>
+          </svg>
+          Google Maps
+        </a>
+
+        <button type="button" id="adminBtn" class="btn btn-admin">
+          <span id="adminIcon">🔒</span>
+          <span id="adminText">Modo Admin</span>
+        </button>
+      </nav>
+    </header>
+
+    <!-- Contadores -->
+    <section class="stats-grid">
+      <div class="stat-card">
+        <div>
+          <div class="stat-label">Citas del día</div>
+          <div class="stat-value" id="statTotal">0</div>
+        </div>
+        <div class="stat-icon text-red">📅</div>
+      </div>
+      <div class="stat-card">
+        <div>
+          <div class="stat-label">Pendientes</div>
+          <div class="stat-value text-amber" id="statPendientes">0</div>
+        </div>
+        <div class="stat-icon text-amber">🕒</div>
+      </div>
+      <div class="stat-card">
+        <div>
+          <div class="stat-label">En consulta</div>
+          <div class="stat-value text-sky" id="statEnConsulta">0</div>
+        </div>
+        <div class="stat-icon text-sky">🩺</div>
+      </div>
+      <div class="stat-card">
+        <div>
+          <div class="stat-label">Completadas</div>
+          <div class="stat-value text-emerald" id="statCompletadas">0</div>
+        </div>
+        <div class="stat-icon text-emerald">✓</div>
+      </div>
+    </section>
+
+    <!-- Contenido principal -->
+    <main class="main-grid">
+      <!-- Formulario -->
+      <section class="card">
+        <div class="card-header">
+          <h2 class="card-title">
+            <span class="dot" id="formDot"></span>
+            <span id="formTitle">Nueva cita</span>
+          </h2>
+          <button type="button" id="cancelEditBtn" class="link-btn" style="display:none;">Cancelar edición</button>
+        </div>
+
+        <form id="appointmentForm">
+          <input type="hidden" id="editId" value="" />
+
+          <div class="form-group">
+            <label for="ownerName">Nombre del dueño / cliente *</label>
+            <input type="text" id="ownerName" required placeholder="Ej. Laura Hernández" />
+          </div>
+
+          <div class="form-group">
+            <label for="ownerPhone">Teléfono o WhatsApp *</label>
+            <input type="tel" id="ownerPhone" required placeholder="Ej. 228 123 4567" />
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="petName">Mascota *</label>
+              <input type="text" id="petName" required placeholder="Ej. Toby" />
+            </div>
+            <div class="form-group">
+              <label for="petBreed">Especie y raza *</label>
+              <input type="text" id="petBreed" required placeholder="Ej. Perro · Mestizo" />
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="apptDate">Fecha *</label>
+              <input type="date" id="apptDate" required />
+            </div>
+            <div class="form-group">
+              <label for="apptTime">Hora *</label>
+              <input type="time" id="apptTime" required />
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="apptService">Motivo o servicio *</label>
+            <select id="apptService" required>
+              <option value="Consulta general">Consulta general</option>
+              <option value="Vacunación">Vacunación</option>
+              <option value="Desparasitación">Desparasitación</option>
+              <option value="Estética / Baño">Estética / Baño</option>
+              <option value="Cirugía">Cirugía</option>
+              <option value="Urgencia">Urgencia</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="apptNotes">Notas clínicas / próxima vacuna</label>
+            <textarea id="apptNotes" placeholder="Ej. Recordatorio de refuerzo anual..."></textarea>
+          </div>
+
+          <button type="submit" class="btn btn-primary" id="submitBtn">+ Agendar cita</button>
+          <div id="formError" class="error-box"></div>
+
+          <p class="schedule-note">
+            <strong>Horario:</strong> Lun–Vie 10:30–14:30 y 16:30–19:30 · Sáb 10:30–14:30 · Dom cerrado.<br />
+            Se requiere un intervalo mínimo de <strong>15 minutos</strong> entre citas.
+          </p>
+        </form>
+      </section>
+
+      <!-- Lista y filtros -->
+      <section>
+        <div class="filter-bar">
+          <div class="filter-search">
+            <input type="text" id="searchInput" placeholder="Buscar dueño o mascota..." />
+          </div>
+
+          <div class="filter-date-group">
+            <input type="date" id="filterDate" />
+            <button type="button" id="todayBtn" class="btn">Hoy</button>
+            <button type="button" id="allDatesBtn" class="btn">Todos</button>
+          </div>
+
+          <div class="filter-status">
+            <select id="filterStatus">
+              <option value="todas">Todos los estados</option>
+              <option value="pendiente">Pendiente</option>
+              <option value="en consulta">En consulta</option>
+              <option value="completada">Completada</option>
+              <option value="cancelada">Cancelada</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="list-meta">
+          <span id="listHeading">Citas del día · ordenadas por hora</span>
+          <span id="adminStatusBadge" class="admin-hint">🔒 Modo lectura (activa Admin para editar)</span>
+        </div>
+
+        <div id="appointmentsList" class="appointments-list"></div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Modal PIN Admin -->
+  <div id="adminModal" class="modal-backdrop">
+    <div class="modal-box">
+      <h3>Desbloquear Modo Admin</h3>
+      <p>Ingresa el PIN para editar, eliminar o cambiar el estado de las citas.</p>
+      <input type="password" id="adminPinInput" placeholder="Ingresa el PIN" />
+      <div id="adminPinError" class="error-box">PIN incorrecto. Intenta de nuevo.</div>
+      <div class="modal-actions">
+        <button type="button" id="cancelAdminBtn" class="btn">Cancelar</button>
+        <button type="button" id="confirmAdminBtn" class="btn btn-primary" style="width:auto;">Desbloquear</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal Eliminar -->
+  <div id="deleteModal" class="modal-backdrop">
+    <div class="modal-box">
+      <h3>Eliminar cita</h3>
+      <p>¿Estás seguro de eliminar esta cita? Esta acción no se puede deshacer.</p>
+      <div class="modal-actions">
+        <button type="button" id="cancelDeleteBtn" class="btn">Cancelar</button>
+        <button type="button" id="confirmDeleteBtn" class="btn btn-primary" style="width:auto;">Eliminar</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast"></div>
+
+  <script>
+    (function () {
+      var STORAGE_KEY = 'san_anton_citas_v2';
+      var ADMIN_PIN = '2016';
+      var MIN_INTERVAL = 15;
+      var isAdmin = false;
+      var appointments = [];
+      var pendingDeleteId = null;
+      var toastTimer = null;
+
+      // Elementos DOM
+      var form = document.getElementById('appointmentForm');
+      var editIdInput = document.getElementById('editId');
+      var formTitle = document.getElementById('formTitle');
+      var formDot = document.getElementById('formDot');
+      var submitBtn = document.getElementById('submitBtn');
+      var cancelEditBtn = document.getElementById('cancelEditBtn');
+      var formError = document.getElementById('formError');
+
+      var ownerName = document.getElementById('ownerName');
+      var ownerPhone = document.getElementById('ownerPhone');
+      var petName = document.getElementById('petName');
+      var petBreed = document.getElementById('petBreed');
+      var apptDate = document.getElementById('apptDate');
+      var apptTime = document.getElementById('apptTime');
+      var apptService = document.getElementById('apptService');
+      var apptNotes = document.getElementById('apptNotes');
+
+      var searchInput = document.getElementById('searchInput');
+      var filterDate = document.getElementById('filterDate');
+      var filterStatus = document.getElementById('filterStatus');
+      var todayBtn = document.getElementById('todayBtn');
+      var allDatesBtn = document.getElementById('allDatesBtn');
+
+      var appointmentsList = document.getElementById('appointmentsList');
+      var listHeading = document.getElementById('listHeading');
+      var adminStatusBadge = document.getElementById('adminStatusBadge');
+
+      var statTotal = document.getElementById('statTotal');
+      var statPendientes = document.getElementById('statPendientes');
+      var statEnConsulta = document.getElementById('statEnConsulta');
+      var statCompletadas = document.getElementById('statCompletadas');
+
+      var adminBtn = document.getElementById('adminBtn');
+      var adminIcon = document.getElementById('adminIcon');
+      var adminText = document.getElementById('adminText');
+      var adminModal = document.getElementById('adminModal');
+      var adminPinInput = document.getElementById('adminPinInput');
+      var adminPinError = document.getElementById('adminPinError');
+      var cancelAdminBtn = document.getElementById('cancelAdminBtn');
+      var confirmAdminBtn = document.getElementById('confirmAdminBtn');
+
+      var deleteModal = document.getElementById('deleteModal');
+      var cancelDeleteBtn = document.getElementById('cancelDeleteBtn');
+      var confirmDeleteBtn = document.getElementById('confirmDeleteBtn');
+      var toast = document.getElementById('toast');
+
+      function getTodayISO() {
+        var now = new Date();
+        var y = now.getFullYear();
+        var m = String(now.getMonth() + 1).padStart(2, '0');
+        var d = String(now.getDate()).padStart(2, '0');
+        return y + '-' + m + '-' + d;
+      }
+
+      function showToast(msg) {
+        toast.textContent = msg;
+        toast.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(function () {
+          toast.classList.remove('show');
+        }, 2500);
+      }
+
+      function escapeHTML(str) {
+        return String(str || '').replace(/[&<>"']/g, function (c) {
+          return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+        });
+      }
+
+      function timeToMinutes(hhmm) {
+        if (!hhmm || hhmm.indexOf(':') === -1) return null;
+        var p = hhmm.split(':');
+        return parseInt(p[0], 10) * 60 + parseInt(p[1], 10);
+      }
+
+      function formatDisplayDate(iso) {
+        if (!iso) return '';
+        var p = iso.split('-');
+        if (p.length !== 3) return iso;
+        var d = new Date(Number(p[0]), Number(p[1]) - 1, Number(p[2]));
+        var months = ['ene', 'feb', 'mar', 'abr', 'may', 'jun', 'jul', 'ago', 'sep', 'oct', 'nov', 'dic'];
+        return p[2] + ' ' + months[d.getMonth()] + ' ' + p[0];
+      }
+
+      function validateSchedule(dateStr, timeStr) {
+        if (!dateStr || !timeStr) return 'Selecciona una fecha y una hora válidas.';
+        var p = dateStr.split('-');
+        var dow = new Date(Number(p[0]), Number(p[1]) - 1, Number(p[2])).getDay();
+        var mins = timeToMinutes(timeStr);
+
+        if (dow === 0) {
+          return 'Los domingos la clínica permanece cerrada. No se permiten citas.';
+        }
+        var inMorning = mins >= (10 * 60 + 30) && mins <= (14 * 60 + 30);
+        var inAfternoon = mins >= (16 * 60 + 30) && mins <= (19 * 60 + 30);
+
+        if (dow === 6 && !inMorning) {
+          return 'Los sábados el horario es únicamente de 10:30 a 14:30.';
+        }
+        if (dow >= 1 && dow <= 5 && !inMorning && !inAfternoon) {
+          return 'De lunes a viernes el horario es de 10:30 a 14:30 y de 16:30 a 19:30.';
+        }
+        return null;
+      }
+
+      function validateConflict(dateStr, timeStr, excludeId) {
+        var newMins = timeToMinutes(timeStr);
+        for (var i = 0; i < appointments.length; i++) {
+          var a = appointments[i];
+          if (a.date !== dateStr) continue;
+          if (a.status === 'cancelada') continue;
+          if (excludeId && a.id === excludeId) continue;
+          var otherMins = timeToMinutes(a.time);
+          if (Math.abs(newMins - otherMins) < MIN_INTERVAL) {
+            return 'Horario ocupado: choca con la cita de ' + a.pet + ' (' + a.time + '). Debe haber al menos 15 minutos de diferencia.';
+          }
+        }
+        return null;
+      }
+
+      function seedData() {
+        var today = getTodayISO();
+        return [
+          {
+            id: 'seed-1',
+            owner: 'Mariana Gómez',
+            phone: '2281457890',
+            pet: 'Luna',
+            breed: 'Perro · Golden Retriever',
+            date: today,
+            time: '10:30',
+            service: 'Vacunación',
+            status: 'completada',
+            notes: 'Refuerzo quíntuple aplicado. Próxima vacuna antirrábica en 6 meses.'
+          },
+          {
+            id: 'seed-2',
+            owner: 'Carlos Rivera',
+            phone: '2791123456',
+            pet: 'Max',
+            breed: 'Perro · Schnauzer',
+            date: today,
+            time: '11:30',
+            service: 'Estética / Baño',
+            status: 'en consulta',
+            notes: 'Corte higiénico, limpieza de oídos y corte de uñas.'
+          },
+          {
+            id: 'seed-3',
+            owner: 'Sofía Martínez',
+            phone: '2289876543',
+            pet: 'Michi',
+            breed: 'Gato · Europeo común',
+            date: today,
+            time: '17:00',
+            service: 'Consulta general',
+            status: 'pendiente',
+            notes: 'Revisión general y recordatorio de desparasitación.'
+          }
+        ];
+      }
+
+      function loadAppointments() {
+        try {
+          var raw = localStorage.getItem(STORAGE_KEY);
+          if (raw) {
+            var parsed = JSON.parse(raw);
+            if (Array.isArray(parsed)) {
+              appointments = parsed;
+              return;
+            }
+          }
+        } catch (err) {
+          console.error(err);
+        }
+        appointments = seedData();
+        saveAppointments();
+      }
+
+      function saveAppointments() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(appointments));
+        } catch (err) {
+          console.error(err);
+        }
+      }
+
+      function updateStats() {
+        var target = filterDate.value || getTodayISO();
+        var list = appointments.filter(function (a) { return a.date === target; });
+        statTotal.textContent = list.length;
+        statPendientes.textContent = list.filter(function (a) { return a.status === 'pendiente'; }).length;
+        statEnConsulta.textContent = list.filter(function (a) { return a.status === 'en consulta'; }).length;
+        statCompletadas.textContent = list.filter(function (a) { return a.status === 'completada'; }).length;
+      }
+
+      function statusBadgeClass(status) {
+        if (status === 'pendiente') return 'badge-pendiente';
+        if (status === 'en consulta') return 'badge-en-consulta';
+        if (status === 'completada') return 'badge-completada';
+        if (status === 'cancelada') return 'badge-cancelada';
+        return '';
+      }
+
+      function renderAppointments() {
+        updateStats();
+        var q = searchInput.value.trim().toLowerCase();
+        var fDate = filterDate.value;
+        var fStatus = filterStatus.value;
+
+        var filtered = appointments.filter(function (a) {
+          var matchDate = !fDate || a.date === fDate;
+          var matchStatus = fStatus === 'todas' || a.status === fStatus;
+          var matchSearch = !q ||
+            a.owner.toLowerCase().indexOf(q) !== -1 ||
+            a.pet.toLowerCase().indexOf(q) !== -1 ||
+            a.breed.toLowerCase().indexOf(q) !== -1;
+          return matchDate && matchStatus && matchSearch;
+        });
+
+        filtered.sort(function (a, b) {
+          if (a.date !== b.date) return a.date.localeCompare(b.date);
+          return a.time.localeCompare(b.time);
+        });
+
+        var headingText = fDate
+          ? 'Citas del ' + formatDisplayDate(fDate) + ' · ' + filtered.length + ' encontrada(s)'
+          : 'Todas las citas · ' + filtered.length + ' encontrada(s)';
+        listHeading.textContent = headingText;
+
+        if (isAdmin) {
+          adminStatusBadge.textContent = '🔓 Modo Admin activo';
+          adminStatusBadge.style.color = '#34d399';
+          adminStatusBadge.style.borderColor = 'rgba(52,211,153,0.4)';
+          adminStatusBadge.style.background = 'rgba(52,211,153,0.12)';
+        } else {
+          adminStatusBadge.textContent = '🔒 Modo lectura (activa Admin para editar)';
+          adminStatusBadge.style.color = '#f5b942';
+          adminStatusBadge.style.borderColor = 'rgba(245,185,66,0.25)';
+          adminStatusBadge.style.background = 'rgba(245,185,66,0.1)';
+        }
+
+        if (filtered.length === 0) {
+          appointmentsList.innerHTML =
+            '<div class="empty-state">' +
+              '<p style="font-weight:600;color:#e6eaf0;margin-bottom:4px;">No hay citas para mostrar</p>' +
+              '<p style="font-size:0.85rem;">Prueba con otra fecha, limpia el buscador o agenda una nueva cita.</p>' +
+            '</div>';
+          return;
+        }
+
+        var disabledAttr = isAdmin ? '' : 'disabled';
+        appointmentsList.innerHTML = filtered.map(function (a) {
+          var notesHtml = a.notes
+            ? '<div class="appt-notes"><strong>Nota:</strong> ' + escapeHTML(a.notes) + '</div>'
+            : '';
+
+          return '' +
+            '<article class="appt-card">' +
+              '<div class="appt-main">' +
+                '<div class="time-badge">' +
+                  '<div class="time">' + escapeHTML(a.time) + '</div>' +
+                  '<div class="date">' + escapeHTML(formatDisplayDate(a.date).slice(0, 6)) + '</div>' +
+                '</div>' +
+                '<div class="appt-info">' +
+                  '<div class="appt-pet">' +
+                    escapeHTML(a.pet) +
+                    '<span class="appt-breed">· ' + escapeHTML(a.breed) + '</span>' +
+                  '</div>' +
+                  '<div class="appt-owner">' +
+                    'Dueño: <strong>' + escapeHTML(a.owner) + '</strong>' +
+                    '<a class="appt-phone" href="tel:' + escapeHTML(a.phone.replace(/\s+/g, '')) + '">' + escapeHTML(a.phone) + '</a>' +
+                  '</div>' +
+                  '<div class="badges">' +
+                    '<span class="badge">' + escapeHTML(a.service) + '</span>' +
+                    '<span class="badge ' + statusBadgeClass(a.status) + '">' + escapeHTML(a.status) + '</span>' +
+                  '</div>' +
+                  notesHtml +
+                '</div>' +
+              '</div>' +
+              '<div class="appt-actions">' +
+                '<select class="status-select" data-id="' + escapeHTML(a.id) + '" ' + disabledAttr + ' aria-label="Estado">' +
+                  '<option value="pendiente"' + (a.status === 'pendiente' ? ' selected' : '') + '>Pendiente</option>' +
+                  '<option value="en consulta"' + (a.status === 'en consulta' ? ' selected' : '') + '>En consulta</option>' +
+                  '<option value="completada"' + (a.status === 'completada' ? ' selected' : '') + '>Completada</option>' +
+                  '<option value="cancelada"' + (a.status === 'cancelada' ? ' selected' : '') + '>Cancelada</option>' +
+                '</select>' +
+                '<div class="action-btns">' +
+                  '<button type="button" class="btn edit-btn" data-id="' + escapeHTML(a.id) + '" ' + disabledAttr + '>Editar</button>' +
+                  '<button type="button" class="btn btn-danger delete-btn" data-id="' + escapeHTML(a.id) + '" ' + disabledAttr + '>Eliminar</button>' +
+                '</div>' +
+              '</div>' +
+            '</article>';
+        }).join('');
+      }
+
+      // Delegación de eventos para lista de citas
+      appointmentsList.addEventListener('change', function (e) {
+        if (!e.target.classList.contains('status-select')) return;
+        if (!isAdmin) return;
+        var id = e.target.getAttribute('data-id');
+        var newStatus = e.target.value;
+        var item = appointments.find(function (a) { return a.id === id; });
+        if (item) {
+          item.status = newStatus;
+          saveAppointments();
+          renderAppointments();
+          showToast('Estado actualizado a "' + newStatus + '"');
+        }
+      });
+
+      appointmentsList.addEventListener('click', function (e) {
+        var editBtn = e.target.closest('.edit-btn');
+        if (editBtn && isAdmin) {
+          startEdit(editBtn.getAttribute('data-id'));
+          return;
+        }
+        var delBtn = e.target.closest('.delete-btn');
+        if (delBtn && isAdmin) {
+          pendingDeleteId = delBtn.getAttribute('data-id');
+          deleteModal.classList.add('open');
+        }
+      });
+
+      function startEdit(id) {
+        var a = appointments.find(function (x) { return x.id === id; });
+        if (!a) return;
+        editIdInput.value = a.id;
+        ownerName.value = a.owner;
+        ownerPhone.value = a.phone;
+        petName.value = a.pet;
+        petBreed.value = a.breed;
+        apptDate.value = a.date;
+        apptTime.value = a.time;
+        apptService.value = a.service;
+        apptNotes.value = a.notes || '';
+        formError.classList.remove('show');
+        formTitle.textContent = 'Editar cita';
+        formDot.classList.add('editing');
+        submitBtn.textContent = 'Guardar cambios';
+        cancelEditBtn.style.display = 'inline-block';
+        form.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+
+      function resetForm() {
+        form.reset();
+        editIdInput.value = '';
+        apptDate.value = filterDate.value || getTodayISO();
+        formError.classList.remove('show');
+        formTitle.textContent = 'Nueva cita';
+        formDot.classList.remove('editing');
+        submitBtn.textContent = '+ Agendar cita';
+        cancelEditBtn.style.display = 'none';
+      }
+
+      cancelEditBtn.addEventListener('click', resetForm);
+
+      form.addEventListener('submit', function (e) {
+        e.preventDefault();
+        formError.classList.remove('show');
+
+        var id = editIdInput.value;
+        var data = {
+          owner: ownerName.value.trim(),
+          phone: ownerPhone.value.trim(),
+          pet: petName.value.trim(),
+          breed: petBreed.value.trim(),
+          date: apptDate.value,
+          time: apptTime.value,
+          service: apptService.value,
+          notes: apptNotes.value.trim()
+        };
+
+        var schedErr = validateSchedule(data.date, data.time);
+        if (schedErr) {
+          formError.textContent = schedErr;
+          formError.classList.add('show');
+          return;
+        }
+
+        var conflictErr = validateConflict(data.date, data.time, id || null);
+        if (conflictErr) {
+          formError.textContent = conflictErr;
+          formError.classList.add('show');
+          return;
+        }
+
+        if (id) {
+          if (!isAdmin) {
+            showToast('Activa Modo Admin para guardar cambios');
+            return;
+          }
+          var idx = appointments.findIndex(function (x) { return x.id === id; });
+          if (idx !== -1) {
+            appointments[idx] = Object.assign({}, appointments[idx], data);
+            showToast('Cita actualizada');
+          }
+        } else {
+          appointments.push({
+            id: 'cita-' + Date.now(),
+            owner: data.owner,
+            phone: data.phone,
+            pet: data.pet,
+            breed: data.breed,
+            date: data.date,
+            time: data.time,
+            service: data.service,
+            status: 'pendiente',
+            notes: data.notes
+          });
+          showToast('Cita agendada correctamente');
+        }
+
+        saveAppointments();
+        filterDate.value = data.date;
+        resetForm();
+        renderAppointments();
+      });
+
+      // Modo Admin
+      function updateAdminButton() {
+        if (isAdmin) {
+          adminBtn.classList.add('active');
+          adminIcon.textContent = '🔓';
+          adminText.textContent = 'Admin activo';
+        } else {
+          adminBtn.classList.remove('active');
+          adminIcon.textContent = '🔒';
+          adminText.textContent = 'Modo Admin';
+        }
+        renderAppointments();
+      }
+
+      adminBtn.addEventListener('click', function () {
+        if (isAdmin) {
+          isAdmin = false;
+          resetForm();
+          updateAdminButton();
+          showToast('Modo Admin bloqueado');
+        } else {
+          adminPinInput.value = '';
+          adminPinError.classList.remove('show');
+          adminModal.classList.add('open');
+          setTimeout(function () { adminPinInput.focus(); }, 50);
+        }
+      });
+
+      function closeAdminModal() {
+        adminModal.classList.remove('open');
+      }
+
+      function verifyPin() {
+        if (adminPinInput.value.trim() === ADMIN_PIN) {
+          isAdmin = true;
+          closeAdminModal();
+          updateAdminButton();
+          showToast('Modo Admin desbloqueado');
+        } else {
+          adminPinError.classList.add('show');
+        }
+      }
+
+      cancelAdminBtn.addEventListener('click', closeAdminModal);
+      confirmAdminBtn.addEventListener('click', verifyPin);
+      adminPinInput.addEventListener('keydown', function (e) {
+        if (e.key === 'Enter') verifyPin();
+      });
+      adminModal.addEventListener('click', function (e) {
+        if (e.target === adminModal) closeAdminModal();
+      });
+
+      // Modal eliminar
+      function closeDeleteModal() {
+        pendingDeleteId = null;
+        deleteModal.classList.remove('open');
+      }
+
+      cancelDeleteBtn.addEventListener('click', closeDeleteModal);
+      confirmDeleteBtn.addEventListener('click', function () {
+        if (pendingDeleteId) {
+          appointments = appointments.filter(function (a) { return a.id !== pendingDeleteId; });
+          saveAppointments();
+          if (editIdInput.value === pendingDeleteId) resetForm();
+          renderAppointments();
+          showToast('Cita eliminada');
+        }
+        closeDeleteModal();
+      });
+      deleteModal.addEventListener('click', function (e) {
+        if (e.target === deleteModal) closeDeleteModal();
+      });
+
+      // Filtros
+      searchInput.addEventListener('input', renderAppointments);
+      filterDate.addEventListener('change', renderAppointments);
+      filterStatus.addEventListener('change', renderAppointments);
+      todayBtn.addEventListener('click', function () {
+        filterDate.value = getTodayISO();
+        renderAppointments();
+      });
+      allDatesBtn.addEventListener('click', function () {
+        filterDate.value = '';
+        renderAppointments();
+      });
+
+      // Arranque inicial
+      var today = getTodayISO();
+      apptDate.value = today;
+      filterDate.value = today;
+      loadAppointments();
+      renderAppointments();
+    })();
+  </script>
+</body>
+</html>
